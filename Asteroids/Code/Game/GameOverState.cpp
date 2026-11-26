@@ -51,7 +51,7 @@ std::unique_ptr<GameState> GameOverState::HandleKeyboardInput() noexcept {
 }
 
 std::unique_ptr<GameState> GameOverState::HandleControllerInput() noexcept {
-    if(const auto controller = g_theInputSystem->GetXboxController(0); controller.IsConnected() && controller.WasAnyButtonJustPressed()) {
+    if(const auto& controller = g_theInputSystem->GetXboxController(0); controller.IsConnected() && controller.WasAnyButtonJustPressed()) {
         return std::make_unique<TitleState>();
     }
     return {};
