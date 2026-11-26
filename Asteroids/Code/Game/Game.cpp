@@ -2,34 +2,26 @@
 
 #include "Engine/Audio/AudioSystem.hpp"
 
-#include "Engine/Core/App.hpp"
 #include "Engine/Core/EngineCommon.hpp"
 #include "Engine/Core/FileUtils.hpp"
 #include "Engine/Core/KerningFont.hpp"
 
-#include "Engine/Math/Disc2.hpp"
+#include "Engine/Services/ServiceLocator.hpp"
+#include "Engine/Services/IRendererService.hpp"
+#include "Engine/Services/IAppService.hpp"
 
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/Material.hpp"
 
-#include "Engine/UI/UISystem.hpp"
-
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 
-#include "Game/GameEntity.hpp"
 #include "Game/Asteroid.hpp"
 #include "Game/Bullet.hpp"
 #include "Game/Explosion.hpp"
 #include "Game/Ship.hpp"
-#include "Game/Mine.hpp"
 
 #include "Game/GameState.hpp"
-#include "Game/MainState.hpp"
 #include "Game/TitleState.hpp"
-
-#include <algorithm>
-#include <cmath>
 
 void GameOptions::SaveToConfig(Config& config) noexcept {
     GameSettings::SaveToConfig(config);

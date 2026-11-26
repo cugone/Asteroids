@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Engine/Core/Stopwatch.hpp"
-#include "Engine/Core/TimeUtils.hpp"
 
 #include "Engine/Scene/Scene.hpp"
 
@@ -12,6 +11,7 @@
 
 class Renderer;
 class ThrustComponent;
+class Vector2;
 
 class Ship : public GameEntity {
 public:

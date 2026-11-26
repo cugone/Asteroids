@@ -11,11 +11,8 @@
 
 #include "Engine/Scene/Components.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 #include "Game/Game.hpp"
-
-#include <algorithm>
 
 Bullet::Bullet(std::weak_ptr<Scene> scene, const GameEntity* parent, Vector2 position, Vector2 velocity) noexcept
 : GameEntity(scene.lock()->CreateEntity(), scene, parent)

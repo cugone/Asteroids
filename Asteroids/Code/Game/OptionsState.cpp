@@ -1,8 +1,6 @@
 #include "Game/OptionsState.hpp"
 
-#include "Engine/Core/App.hpp"
 #include "Engine/Core/EngineCommon.hpp"
-#include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Core/KerningFont.hpp"
 
 #include "Engine/Audio/AudioSystem.hpp"
@@ -10,10 +8,10 @@
 #include "Engine/Renderer/Renderer.hpp"
 
 #include "Engine/Services/ServiceLocator.hpp"
+#include "Engine/Services/IAppService.hpp"
 #include "Engine/Services/IRendererService.hpp"
 
 #include "Game/Game.hpp"
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 
 #include "Game/TitleState.hpp"

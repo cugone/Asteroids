@@ -22,7 +22,6 @@
 #include "Game/Game.hpp"
 #include "Game/Ship.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 #include "Game/MainState.hpp"
 

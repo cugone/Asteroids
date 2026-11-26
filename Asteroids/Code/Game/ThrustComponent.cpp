@@ -10,8 +10,6 @@
 #include "Engine/Services/ServiceLocator.hpp"
 #include "Engine/Services/IRendererService.hpp"
 
-#include "Game/GameCommon.hpp"
-
 ThrustComponent::ThrustComponent(std::weak_ptr<Scene> scene, GameEntity* parent, float maxThrust /*= 100.0f*/)
 : GameEntity(scene.lock()->CreateEntity(), scene, parent)
 , m_maxThrust(maxThrust)

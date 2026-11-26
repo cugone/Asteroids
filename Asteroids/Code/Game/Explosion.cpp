@@ -2,8 +2,6 @@
 
 #include "Engine/Audio/AudioSystem.hpp"
 
-#include "Engine/Math/Disc2.hpp"
-
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/Material.hpp"
 
@@ -12,7 +10,6 @@
 #include "Engine/Core/EngineCommon.hpp"
 #include "Engine/Game/GameBase.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 #include "Game/Game.hpp"
 

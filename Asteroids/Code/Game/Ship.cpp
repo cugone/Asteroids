@@ -1,17 +1,13 @@
 #include "Game/Ship.hpp"
 
-#include "Engine/Renderer/Vertex3D.hpp"
 #include "Engine/Core/Rgba.hpp"
 #include "Engine/Core/EngineCommon.hpp"
-
-#include "Engine/Math/Vector3.hpp"
 
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/Material.hpp"
 
 #include "Engine/Scene/Components.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/Game.hpp"
 #include "Game/MainState.hpp"
 
@@ -21,8 +17,6 @@
 #include "Game/IWeapon.hpp"
 
 #include "Game/ThrustComponent.hpp"
-
-#include <algorithm>
 
 Ship::Ship(std::weak_ptr<Scene> scene) : Ship(scene, Vector2::Zero) {}
 

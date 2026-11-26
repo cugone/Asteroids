@@ -3,8 +3,6 @@
 #include "Engine/Math/MathUtils.hpp"
 
 #include <limits>
-#include <numeric>
-#include <utility>
 
 Player::Player(const PlayerDesc& playerDesc) noexcept
     : desc(playerDesc)

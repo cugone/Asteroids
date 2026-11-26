@@ -17,7 +17,6 @@
 #include "Engine/Services/ServiceLocator.hpp"
 #include "Engine/Services/IRendererService.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 #include "Game/Game.hpp"
 #include "Game/MainState.hpp"
@@ -25,8 +24,6 @@
 #include "Game/Bullet.hpp"
 #include "Game/Mine.hpp"
 
-#include <algorithm>
-#include <type_traits>
 #include <vector>
 
 Asteroid::Asteroid(std::weak_ptr<Scene> scene, Vector2 position, Vector2 velocity, float rotationSpeed)

@@ -5,8 +5,7 @@
 #include "Engine/Input/InputSystem.hpp"
 
 #include "Game/Game.hpp"
-#include "Game/GameCommon.hpp"
-#include "Game/GameConfig.hpp"
+
 #include "Game/TitleState.hpp"
 
 void GameOverState::OnEnter() noexcept {

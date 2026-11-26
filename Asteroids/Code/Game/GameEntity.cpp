@@ -6,7 +6,6 @@
 #include "Engine/Services/ServiceLocator.hpp"
 #include "Engine/Services/IRendererService.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/Game.hpp"
 
 #include "Engine/Scene/Components.hpp"
