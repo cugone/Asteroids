@@ -102,7 +102,7 @@ void Bullet::OnFire() noexcept {
     /* DO NOTHING */
 }
 
-void Bullet::OnCollision(GameEntity* /*a*/, GameEntity* /*b*/) noexcept {
+void Bullet::OnCollision([[maybe_unused]] GameEntity* a, [[maybe_unused]] GameEntity* b) noexcept {
     /* DO NOTHING */
 }
 
