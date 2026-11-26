@@ -48,6 +48,7 @@ Ship::Ship(std::weak_ptr<Scene> scene, Vector2 position)
     m_OnDestroySubscription = m_OnDestroyEvent.subscribe(this, &Ship::OnDestroy);
     m_OnFireSubscription = m_OnFireEvent.subscribe(this, &Ship::OnFire);
     m_OnCollisionSubscription = m_OnCollisionEvent.subscribe(this, &Ship::OnCollision);
+    m_OnHealthChangedSubscription = m_OnHealthChangedEvent.subscribe(this, &Ship::AdjustHealth);
 }
 
 Ship::~Ship() {

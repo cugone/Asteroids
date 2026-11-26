@@ -82,6 +82,7 @@ public:
     Event<> m_OnCreateEvent;
     Event<> m_OnDestroyEvent;
     Event<> m_OnFireEvent;
+    Event<int, int> m_OnHealthChangedEvent;
     Event<GameEntity*, GameEntity*> m_OnCollisionEvent;
 
 protected:
@@ -100,6 +101,7 @@ protected:
     Event<>::Subscription m_OnCreateSubscription;
     Event<>::Subscription m_OnDestroySubscription;
     Event<>::Subscription m_OnFireSubscription;
+    Event<int, int>::Subscription m_OnHealthChangedSubscription;
     Event<GameEntity*, GameEntity*>::Subscription m_OnCollisionSubscription;
 private:
 
