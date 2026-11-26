@@ -28,6 +28,7 @@ public:
     void OnCollision(GameEntity* a, GameEntity* b) noexcept override;
     void OnFire() noexcept override;
     void OnDestroy() noexcept override;
+    void AdjustHealth(int oldHealth, int newHealth) noexcept override;
 
     void SetThrust(float thrust) noexcept;
     float GetThrust(float thrust) const noexcept;

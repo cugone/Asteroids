@@ -177,6 +177,15 @@ void Ship::OnDestroy() noexcept {
     }
 }
 
+void Ship::AdjustHealth(int oldHealth, int newHealth) noexcept {
+    const auto deltaHealth = newHealth - oldHealth;
+    if(deltaHealth < 0) {
+        if(newHealth <= 0) {
+            m_OnDestroyEvent.trigger();
+        }
+    }
+}
+
 void Ship::OnFire() noexcept {
     if(IsRespawning()) {
         return;

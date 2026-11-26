@@ -96,6 +96,10 @@ void Mine::OnDestroy() noexcept {
     }
 }
 
+void Mine::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    /* DO NOTHING */
+}
+
 Material* Mine::GetMaterial() const noexcept {
     return g_theRenderer->GetMaterial("mine");
 }

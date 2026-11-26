@@ -180,6 +180,10 @@ void Ufo::OnDestroy() noexcept {
     }
 }
 
+void Ufo::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    /* DO NOTHING */
+}
+
 float Ufo::WasHit() const noexcept {
     return _timeSinceLastHit.count() == 0.0f ? 1.0f : 0.0f;
 }

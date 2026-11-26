@@ -34,6 +34,7 @@ public:
     virtual void OnCollision(GameEntity* a, GameEntity* b) noexcept = 0;
     virtual void OnFire() noexcept = 0;
     virtual void OnDestroy() noexcept = 0;
+    virtual void AdjustHealth(int oldHealth, int newHealth) noexcept = 0;
 
     void RotateCounterClockwise(float speed) noexcept;
     void RotateClockwise(float speed) noexcept;

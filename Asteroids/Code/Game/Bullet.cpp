@@ -93,6 +93,10 @@ void Bullet::OnDestroy() noexcept {
     GameEntity::OnDestroy();
 }
 
+void Bullet::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    /* DO NOTHING */
+}
+
 Material* Bullet::GetMaterial() const noexcept {
     return g_theRenderer->GetMaterial("bullet");
 }

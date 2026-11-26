@@ -96,6 +96,10 @@ void ThrustComponent::OnDestroy() noexcept {
     /* DO NOTHING */
 }
 
+void ThrustComponent::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    /* DO NOTHING */
+}
+
 void ThrustComponent::SetThrust(float thrust) noexcept {
     m_thrust = thrust;
     if(m_thrust) {

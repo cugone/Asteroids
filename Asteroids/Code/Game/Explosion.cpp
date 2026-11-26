@@ -89,6 +89,10 @@ void Explosion::OnDestroy() noexcept {
     GameEntity::OnDestroy();
 }
 
+void Explosion::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    /* DO NOTHING */
+}
+
 Material* Explosion::GetMaterial() const noexcept {
     return g_theRenderer->GetMaterial("explosion");
 }
