@@ -203,7 +203,8 @@ public:
     void HandleWindowResize([[maybe_unused]] unsigned int newWidth, [[maybe_unused]] unsigned int newHeight) noexcept override;
 
     Event<long long> OnScoreEvent;
-    Event<long long>::Subscription OnScoreEvent_Subscription;
+    Event<long long>::Subscription OnScoreEvent_Handle;
+
 protected:
 private:
     void InitializeAudio() noexcept;
