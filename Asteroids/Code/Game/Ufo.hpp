@@ -49,6 +49,7 @@ public:
     void OnHit() noexcept;
     void OnFire() noexcept override;
     void OnDestroy() noexcept override;
+    void AdjustHealth(int oldHealth, int newHealth) noexcept override;
 
     static float GetCosmeticRadiusFromType(Type type) noexcept;
     static float GetPhysicalRadiusFromType(Type type) noexcept;

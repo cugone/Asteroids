@@ -8,7 +8,6 @@
 
 #include "Engine/Scene/Components.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/Game.hpp"
 #include "Game/Bullet.hpp"
 #include "Game/MainState.hpp"
@@ -94,6 +93,10 @@ void Mine::OnDestroy() noexcept {
             mainState->MakeExplosion(GetPosition());
         }
     }
+}
+
+void Mine::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    /* DO NOTHING */
 }
 
 Material* Mine::GetMaterial() const noexcept {

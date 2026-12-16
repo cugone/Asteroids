@@ -6,7 +6,6 @@
 #include "Engine/Services/ServiceLocator.hpp"
 #include "Engine/Services/IRendererService.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/Game.hpp"
 
 #include "Engine/Scene/Components.hpp"
@@ -104,11 +103,11 @@ Matrix4& GameEntity::GetTransform() noexcept {
 }
 
 void GameEntity::DecrementHealth() noexcept {
-    if(!IsDead()) {
-        --m_invmass_rotationspeed_health_padding.z;
-    } else {
-        Kill();
-    }
+    m_OnHealthChangedEvent.trigger(static_cast<int>(m_invmass_rotationspeed_health_padding.z), static_cast<int>(m_invmass_rotationspeed_health_padding.z - 1.0f));
+}
+
+int GameEntity::GetHealth() const noexcept {
+    return static_cast<int>(m_invmass_rotationspeed_health_padding.z);
 }
 
 void GameEntity::SetHealth(int newHealth) noexcept {

@@ -142,6 +142,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AchievementSystem.cpp" />
     <ClCompile Include="Asteroid.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="GameEntity.cpp" />
@@ -163,6 +164,7 @@
     <ClCompile Include="Ufo.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AchievementSystem.hpp" />
     <ClInclude Include="Asteroid.hpp" />
     <ClInclude Include="Bullet.hpp" />
     <ClInclude Include="GameEntity.hpp" />

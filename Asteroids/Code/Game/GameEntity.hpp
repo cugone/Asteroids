@@ -34,6 +34,7 @@ public:
     virtual void OnCollision(GameEntity* a, GameEntity* b) noexcept = 0;
     virtual void OnFire() noexcept = 0;
     virtual void OnDestroy() noexcept = 0;
+    virtual void AdjustHealth(int oldHealth, int newHealth) noexcept = 0;
 
     void RotateCounterClockwise(float speed) noexcept;
     void RotateClockwise(float speed) noexcept;
@@ -75,12 +76,15 @@ public:
     const GameEntity* GetGameParent() const noexcept;
     GameEntity* GetGameParent() noexcept;
 
+    int GetHealth() const noexcept;
+
     long long scoreValue = 0ll;
     Faction faction = Faction::None;
 
     Event<> m_OnCreateEvent;
     Event<> m_OnDestroyEvent;
     Event<> m_OnFireEvent;
+    Event<int, int> m_OnHealthChangedEvent;
     Event<GameEntity*, GameEntity*> m_OnCollisionEvent;
 
 protected:
@@ -99,6 +103,7 @@ protected:
     Event<>::Subscription m_OnCreateSubscription;
     Event<>::Subscription m_OnDestroySubscription;
     Event<>::Subscription m_OnFireSubscription;
+    Event<int, int>::Subscription m_OnHealthChangedSubscription;
     Event<GameEntity*, GameEntity*>::Subscription m_OnCollisionSubscription;
 private:
 

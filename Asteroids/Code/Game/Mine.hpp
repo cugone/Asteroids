@@ -20,6 +20,7 @@ public:
     void OnCollision(GameEntity* a, GameEntity* b) noexcept override;
     void OnFire() noexcept override;
     void OnDestroy() noexcept;
+    void AdjustHealth(int oldHealth, int newHealth) noexcept override;
 
     Material* GetMaterial() const noexcept override;
 protected:

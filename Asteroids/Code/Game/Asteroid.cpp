@@ -17,7 +17,6 @@
 #include "Engine/Services/ServiceLocator.hpp"
 #include "Engine/Services/IRendererService.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 #include "Game/Game.hpp"
 #include "Game/MainState.hpp"
@@ -25,8 +24,6 @@
 #include "Game/Bullet.hpp"
 #include "Game/Mine.hpp"
 
-#include <algorithm>
-#include <type_traits>
 #include <vector>
 
 Asteroid::Asteroid(std::weak_ptr<Scene> scene, Vector2 position, Vector2 velocity, float rotationSpeed)
@@ -61,6 +58,11 @@ Asteroid::Asteroid(std::weak_ptr<Scene> scene, Type type, Vector2 position, Vect
 
     _sprite = g_theRenderer->CreateAnimatedSprite(desc);
 
+    m_OnCreateSubscription = m_OnCreateEvent.subscribe(this, &Asteroid::OnCreate);
+    m_OnDestroySubscription = m_OnDestroyEvent.subscribe(this, &Asteroid::OnDestroy);
+    m_OnFireSubscription = m_OnFireEvent.subscribe(this, &Asteroid::OnFire);
+    m_OnCollisionSubscription = m_OnCollisionEvent.subscribe(this, &Asteroid::OnCollision);
+    m_OnHealthChangedSubscription = m_OnHealthChangedEvent.subscribe(this, &Asteroid::AdjustHealth);
 }
 
 void Asteroid::Update(TimeUtils::FPSeconds deltaSeconds) noexcept {
@@ -153,6 +155,15 @@ void Asteroid::OnDestroy() noexcept {
     }
 }
 
+void Asteroid::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    SetHealth(newHealth);
+    if(const auto delta = newHealth - oldHealth; delta <= 0) {
+        if(newHealth <= 0) {
+            Kill();
+        }
+    }
+}
+
 Material* Asteroid::GetMaterial() const noexcept {
     return g_theRenderer->GetMaterial("asteroid");
 }
@@ -200,12 +211,10 @@ void Asteroid::OnCollision(GameEntity* a, GameEntity* b) noexcept {
     {
         if(auto* asBullet = dynamic_cast<Bullet*>(b); asBullet != nullptr) {
             a->DecrementHealth();
-            asBullet->DecrementHealth();
             OnHit();
         }
         if(auto* asMine = dynamic_cast<Mine*>(b); asMine != nullptr) {
             a->Kill();
-            b->Kill();
             OnHit();
         }
     }

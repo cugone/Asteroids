@@ -1,17 +1,13 @@
 #include "Game/Ship.hpp"
 
-#include "Engine/Renderer/Vertex3D.hpp"
 #include "Engine/Core/Rgba.hpp"
 #include "Engine/Core/EngineCommon.hpp"
-
-#include "Engine/Math/Vector3.hpp"
 
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/Material.hpp"
 
 #include "Engine/Scene/Components.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/Game.hpp"
 #include "Game/MainState.hpp"
 
@@ -21,8 +17,6 @@
 #include "Game/IWeapon.hpp"
 
 #include "Game/ThrustComponent.hpp"
-
-#include <algorithm>
 
 Ship::Ship(std::weak_ptr<Scene> scene) : Ship(scene, Vector2::Zero) {}
 
@@ -54,6 +48,7 @@ Ship::Ship(std::weak_ptr<Scene> scene, Vector2 position)
     m_OnDestroySubscription = m_OnDestroyEvent.subscribe(this, &Ship::OnDestroy);
     m_OnFireSubscription = m_OnFireEvent.subscribe(this, &Ship::OnFire);
     m_OnCollisionSubscription = m_OnCollisionEvent.subscribe(this, &Ship::OnCollision);
+    m_OnHealthChangedSubscription = m_OnHealthChangedEvent.subscribe(this, &Ship::AdjustHealth);
 }
 
 Ship::~Ship() {
@@ -61,6 +56,7 @@ Ship::~Ship() {
     m_OnDestroyEvent.unsubscribe(m_OnDestroySubscription);
     m_OnFireEvent.unsubscribe(m_OnFireSubscription);
     m_OnCollisionEvent.unsubscribe(m_OnCollisionSubscription);
+    m_OnHealthChangedEvent.unsubscribe(m_OnHealthChangedSubscription);
 }
 
 void Ship::BeginFrame() noexcept {
@@ -170,9 +166,19 @@ void Ship::OnDestroy() noexcept {
     GameEntity::OnDestroy();
     if(auto* game = GetGameAs<Game>(); game != nullptr) {
         if (auto* const mainState = dynamic_cast<MainState* const>(game->GetCurrentState()); mainState != nullptr) {
+            game->DecrementLives();
             mainState->MakeExplosion(GetPosition());
             SetRespawning();
             game->respawnTimer.Reset();
+        }
+    }
+}
+
+void Ship::AdjustHealth(int oldHealth, int newHealth) noexcept {
+    SetHealth(newHealth);
+    if(const auto deltaHealth = newHealth - oldHealth; deltaHealth <= 0) {
+        if(newHealth <= 0) {
+            Kill();
         }
     }
 }
@@ -234,29 +240,17 @@ void Ship::OnCollision(GameEntity* a, GameEntity* b) noexcept {
     switch(b->faction) {
     case GameEntity::Faction::Enemy:
     {
-        if(auto* game = GetGameAs<Game>(); game != nullptr) {
-            if(auto* asBullet = dynamic_cast<Bullet*>(b); asBullet != nullptr) {
-                a->DecrementHealth();
-                asBullet->DecrementHealth();
-                if(a->IsDead()) {
-                    game->DecrementLives();
-                }
-            } else if(auto* asUfo = dynamic_cast<Ufo*>(b); asUfo != nullptr) {
-                a->Kill();
-                game->DecrementLives();
-            }
+        if(auto* asBullet = dynamic_cast<Bullet*>(b); asBullet != nullptr) {
+            a->DecrementHealth();
+        } else if(auto* asUfo = dynamic_cast<Ufo*>(b); asUfo != nullptr) {
+            a->Kill();
         }
     }
     break;
     case GameEntity::Faction::Asteroid:
     {
-        if(auto* game = GetGameAs<Game>(); game != nullptr) {
-            if(auto* asAsteroid = dynamic_cast<Asteroid*>(b); asAsteroid != nullptr) {
-                a->DecrementHealth();
-                if(a->IsDead()) {
-                    game->DecrementLives();
-                }
-            }
+        if(auto* asAsteroid = dynamic_cast<Asteroid*>(b); asAsteroid != nullptr) {
+            a->DecrementHealth();
         }
     }
     break;

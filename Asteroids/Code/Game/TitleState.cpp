@@ -1,7 +1,5 @@
 #include "Game/TitleState.hpp"
 
-#include "Engine/Audio/AudioSystem.hpp"
-
 #include "Engine/Core/App.hpp"
 #include "Engine/Core/EngineCommon.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
@@ -10,8 +8,6 @@
 #include "Engine/Renderer/Renderer.hpp"
 
 #include "Game/Game.hpp"
-#include "Game/GameCommon.hpp"
-#include "Game/GameConfig.hpp"
 
 #include "Game/MainState.hpp"
 #include "Game/OptionsState.hpp"
@@ -152,7 +148,7 @@ std::unique_ptr<GameState> TitleState::HandleControllerInput() noexcept {
         if(!game->IsControllerActive()) {
             return {};
         }
-        if(const auto controller = g_theInputSystem->GetXboxController(0); game->IsControllerActive() && controller.IsConnected()) {
+        if(const auto& controller = g_theInputSystem->GetXboxController(0); game->IsControllerActive() && controller.IsConnected()) {
             const bool up = controller.WasButtonJustPressed(XboxController::Button::Up);
             const bool down = controller.WasButtonJustPressed(XboxController::Button::Down);
             const bool select = controller.WasButtonJustPressed(XboxController::Button::A) || controller.WasButtonJustPressed(XboxController::Button::Start);

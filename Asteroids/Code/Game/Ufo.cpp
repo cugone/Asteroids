@@ -22,7 +22,6 @@
 #include "Game/Game.hpp"
 #include "Game/Ship.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 #include "Game/MainState.hpp"
 
@@ -178,6 +177,10 @@ void Ufo::OnDestroy() noexcept {
             mainState->MakeExplosion(GetPosition());
         }
     }
+}
+
+void Ufo::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    /* DO NOTHING */
 }
 
 float Ufo::WasHit() const noexcept {

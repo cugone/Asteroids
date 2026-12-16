@@ -2,8 +2,6 @@
 
 #include "Engine/Audio/AudioSystem.hpp"
 
-#include "Engine/Math/Disc2.hpp"
-
 #include "Engine/Renderer/Renderer.hpp"
 #include "Engine/Renderer/Material.hpp"
 
@@ -12,7 +10,6 @@
 #include "Engine/Core/EngineCommon.hpp"
 #include "Engine/Game/GameBase.hpp"
 
-#include "Game/GameCommon.hpp"
 #include "Game/GameConfig.hpp"
 #include "Game/Game.hpp"
 
@@ -89,6 +86,10 @@ void Explosion::OnDestroy() noexcept {
     GameEntity::OnDestroy();
 }
 
+void Explosion::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
+    /* DO NOTHING */
+}
+
 Material* Explosion::GetMaterial() const noexcept {
     return g_theRenderer->GetMaterial("explosion");
 }
@@ -97,7 +98,7 @@ void Explosion::OnFire() noexcept {
     /* DO NOTHING */
 }
 
-void Explosion::OnCollision(GameEntity* /*a*/, GameEntity* /*b*/) noexcept {
+void Explosion::OnCollision([[maybe_unused]] GameEntity* a, [[maybe_unused]] GameEntity* b) noexcept {
     /* DO NOTHING */
 }
 

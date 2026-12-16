@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Engine/Core/Stopwatch.hpp"
-#include "Engine/Core/TimeUtils.hpp"
 
 #include "Engine/Scene/Scene.hpp"
 
@@ -12,6 +11,7 @@
 
 class Renderer;
 class ThrustComponent;
+class Vector2;
 
 class Ship : public GameEntity {
 public:
@@ -28,6 +28,7 @@ public:
     void OnFire() noexcept override;
     void OnCollision(GameEntity* a, GameEntity* b) noexcept override;
     void OnDestroy() noexcept override;
+    void AdjustHealth(int oldHealth, int newHealth) noexcept override;
 
     void Thrust(float force) noexcept;
     void StopThrust() noexcept;

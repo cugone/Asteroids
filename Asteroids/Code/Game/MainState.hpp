@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Engine/Core/Event.hpp"
 #include "Engine/Core/TypeUtils.hpp"
 #include "Engine/Core/OrthographicCameraController.hpp"
 #include "Engine/Core/Stopwatch.hpp"
@@ -30,7 +31,8 @@ class Mine;
 
 class MainState : public GameState {
 public:
-    virtual ~MainState() = default;
+    MainState() noexcept = default;
+    virtual ~MainState() noexcept = default;
 
     void OnEnter() noexcept override;
     void OnExit() noexcept override;
@@ -129,6 +131,10 @@ private:
 
     void PostFrameCleanup() noexcept;
 
+    bool IsWaveComplete() const noexcept;
+    void OnWaveEnd() const noexcept;
+    void OnPlayerDeath() const noexcept;
+
     AABB2 m_world_bounds = AABB2::Zero_to_One;
 
     std::shared_ptr<Scene> m_Scene{};
@@ -142,8 +148,14 @@ private:
     std::vector<std::unique_ptr<GameEntity>> m_pending_entities{};
 
     OrthographicCameraController m_cameraController{};
+
+    Event<> m_OnWaveEndEvent;
+    Event<>::Subscription m_OnWaveEndEvent_Handle;
+
+    Event<> m_OnPlayerDeathEvent;
+    Event<>::Subscription m_OnPlayerDeathEvent_Handle;
+
     float m_thrust_force{100.0f};
     float m_fadeOut_alpha{0.0f};
     bool m_debug_render{false};
-    bool IsWaveComplete() const noexcept;
 };
