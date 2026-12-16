@@ -38,7 +38,13 @@
 #include <format>
 #include <utility>
 
+//REGISTER_STEAM_CALLBACK_WRAPPER(UserStatsReceived_t);
+//REGISTER_STEAM_CALLBACK_WRAPPER(GameOverlayActivated_t);
+
 void MainState::OnEnter() noexcept {
+    m_OnWaveEndEvent_Handle = m_OnWaveEndEvent.subscribe([this]() { this->OnWaveEnd(); });
+    m_OnPlayerDeathEvent_Handle = m_OnPlayerDeathEvent.subscribe([this]() { this->OnPlayerDeath(); });
+
     m_Scene = std::make_shared<Scene>();
     m_world_bounds = AABB2::Zero_to_One;
     auto dims = Vector2{g_theRenderer->GetOutput()->GetDimensions()};
@@ -62,6 +68,9 @@ void MainState::OnEnter() noexcept {
 }
 
 void MainState::OnExit() noexcept {
+    m_OnWaveEndEvent.unsubscribe(m_OnWaveEndEvent_Handle);
+    m_OnPlayerDeathEvent.unsubscribe(m_OnPlayerDeathEvent_Handle);
+
     m_debug_render = false;
     if(g_theUISystem->IsImguiDemoWindowVisible()) {
         g_theUISystem->ToggleImguiDemoWindow();
@@ -167,7 +176,7 @@ void MainState::EndFrame() noexcept {
         }
         for(auto& entity : m_entities) {
             if(entity && entity->IsDead()) {
-                entity->OnDestroy();
+                entity->m_OnDestroyEvent.trigger();
                 entity.reset();
             }
         }
@@ -212,7 +221,7 @@ std::unique_ptr<GameState> MainState::HandleKeyboardInput([[maybe_unused]] TimeU
         ship->StopThrust();
     }
     if(g_theInputSystem->IsKeyDown(KeyCode::Space)) {
-        ship->OnFire();
+        ship->m_OnFireEvent.trigger();
     }
     if(g_theInputSystem->IsKeyDown(KeyCode::S)) {
         ship->DropMine();
@@ -427,6 +436,7 @@ void MainState::WrapAroundWorld(GameEntity* e) noexcept {
 void MainState::UpdateEntities(TimeUtils::FPSeconds deltaSeconds) noexcept {
     if(auto* game = GetGameAs<Game>(); game != nullptr) {
         if(IsWaveComplete()) {
+            m_OnWaveEndEvent.trigger();
             StartNewWave(m_current_wave++);
         }
         for(auto& entity : m_entities) {
@@ -698,7 +708,8 @@ void MainState::HandleBulletAsteroidCollision() const noexcept {
         for(auto& asteroid : asteroids) {
             Disc2 asteroidCollisionMesh{asteroid->GetPosition(), asteroid->GetPhysicalRadius()};
             if(MathUtils::DoDiscsOverlap(bulletCollisionMesh, asteroidCollisionMesh)) {
-                asteroid->OnCollision(asteroid, bullet);
+                asteroid->m_OnCollisionEvent.trigger(asteroid, bullet);
+                bullet->m_OnCollisionEvent.trigger(bullet, asteroid);
             }
         }
     }
@@ -713,7 +724,7 @@ void MainState::HandleBulletUfoCollision() const noexcept {
             }
             Disc2 bulletCollisionMesh{bullet->GetPosition(), bullet->GetPhysicalRadius()};
             if(MathUtils::DoDiscsOverlap(bulletCollisionMesh, ufoCollisionMesh)) {
-                ufo->OnCollision(ufo, bullet);
+                ufo->m_OnCollisionEvent.trigger(ufo, bullet);
             }
         }
     }
@@ -733,8 +744,8 @@ void MainState::HandleShipAsteroidCollision() noexcept {
         for(auto& asteroid : asteroids) {
             Disc2 asteroidCollisionMesh{asteroid->GetPosition(), asteroid->GetPhysicalRadius()};
             if(MathUtils::DoDiscsOverlap(shipCollisionMesh, asteroidCollisionMesh)) {
-                ship->OnCollision(ship, asteroid);
-                asteroid->OnCollision(asteroid, ship);
+                ship->m_OnCollisionEvent.trigger(ship, asteroid);
+                asteroid->m_OnCollisionEvent.trigger(asteroid, ship);
                 if(ship && ship->IsDead()) {
                     DoCameraShake();
                     ship = nullptr;
@@ -754,7 +765,7 @@ void MainState::HandleShipBulletCollision() noexcept {
         for(auto& bullet : bullets) {
             const auto bulletCollisionMesh = Disc2{bullet->GetPosition(), bullet->GetPhysicalRadius()};
             if(MathUtils::DoDiscsOverlap(shipCollisionMesh, bulletCollisionMesh)) {
-                ship->OnCollision(ship, bullet);
+                ship->m_OnCollisionEvent.trigger(ship, bullet);
                 if(ship && ship->IsDead()) {
                     DoCameraShake();
                     ship = nullptr;
@@ -777,7 +788,7 @@ void MainState::HandleMineAsteroidCollision() noexcept {
             for(const auto& asteroid : asteroids) {
                 const auto asteroidCollisionMesh = Disc2{asteroid->GetPosition(), asteroid->GetPhysicalRadius()};
                 if(MathUtils::DoDiscsOverlap(mineCollisionMesh, asteroidCollisionMesh)) {
-                    asteroid->OnCollision(asteroid, mine);
+                    asteroid->m_OnCollisionEvent.trigger(asteroid, mine);
                 }
             }
         }
@@ -791,7 +802,7 @@ void MainState::HandleMineUfoCollision() noexcept {
             for(const auto& ufo : ufos) {
                 const auto ufoCollisionMesh = Disc2{ufo->GetPosition(), ufo->GetPhysicalRadius()};
                 if(MathUtils::DoDiscsOverlap(mineCollisionMesh, ufoCollisionMesh)) {
-                    ufo->OnCollision(ufo, mine);
+                    ufo->m_OnCollisionEvent.trigger(ufo, mine);
                 }
             }
         }
@@ -1014,6 +1025,14 @@ void MainState::PostFrameCleanup() noexcept {
 
 bool MainState::IsWaveComplete() const noexcept {
     return asteroids.empty();
+}
+
+void MainState::OnWaveEnd() const noexcept {
+    g_theFileLogger->LogWarnLine("Wave Ended.");
+}
+
+void MainState::OnPlayerDeath() const noexcept {
+    g_theFileLogger->LogWarnLine("Player Died.");
 }
 
 Asteroid* MainState::GetClosestAsteroidToEntity(GameEntity* entity) const noexcept {

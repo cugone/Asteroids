@@ -76,6 +76,8 @@ public:
     const GameEntity* GetGameParent() const noexcept;
     GameEntity* GetGameParent() noexcept;
 
+    int GetHealth() const noexcept;
+
     long long scoreValue = 0ll;
     Faction faction = Faction::None;
 

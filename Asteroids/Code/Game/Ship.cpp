@@ -56,6 +56,7 @@ Ship::~Ship() {
     m_OnDestroyEvent.unsubscribe(m_OnDestroySubscription);
     m_OnFireEvent.unsubscribe(m_OnFireSubscription);
     m_OnCollisionEvent.unsubscribe(m_OnCollisionSubscription);
+    m_OnHealthChangedEvent.unsubscribe(m_OnHealthChangedSubscription);
 }
 
 void Ship::BeginFrame() noexcept {
@@ -165,6 +166,7 @@ void Ship::OnDestroy() noexcept {
     GameEntity::OnDestroy();
     if(auto* game = GetGameAs<Game>(); game != nullptr) {
         if (auto* const mainState = dynamic_cast<MainState* const>(game->GetCurrentState()); mainState != nullptr) {
+            game->DecrementLives();
             mainState->MakeExplosion(GetPosition());
             SetRespawning();
             game->respawnTimer.Reset();
@@ -238,29 +240,17 @@ void Ship::OnCollision(GameEntity* a, GameEntity* b) noexcept {
     switch(b->faction) {
     case GameEntity::Faction::Enemy:
     {
-        if(auto* game = GetGameAs<Game>(); game != nullptr) {
-            if(auto* asBullet = dynamic_cast<Bullet*>(b); asBullet != nullptr) {
-                a->DecrementHealth();
-                asBullet->DecrementHealth();
-                if(a->IsDead()) {
-                    game->DecrementLives();
-                }
-            } else if(auto* asUfo = dynamic_cast<Ufo*>(b); asUfo != nullptr) {
-                a->Kill();
-                game->DecrementLives();
-            }
+        if(auto* asBullet = dynamic_cast<Bullet*>(b); asBullet != nullptr) {
+            a->DecrementHealth();
+        } else if(auto* asUfo = dynamic_cast<Ufo*>(b); asUfo != nullptr) {
+            a->Kill();
         }
     }
     break;
     case GameEntity::Faction::Asteroid:
     {
-        if(auto* game = GetGameAs<Game>(); game != nullptr) {
-            if(auto* asAsteroid = dynamic_cast<Asteroid*>(b); asAsteroid != nullptr) {
-                a->DecrementHealth();
-                if(a->IsDead()) {
-                    game->DecrementLives();
-                }
-            }
+        if(auto* asAsteroid = dynamic_cast<Asteroid*>(b); asAsteroid != nullptr) {
+            a->DecrementHealth();
         }
     }
     break;

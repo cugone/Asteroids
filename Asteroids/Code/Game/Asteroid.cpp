@@ -58,6 +58,11 @@ Asteroid::Asteroid(std::weak_ptr<Scene> scene, Type type, Vector2 position, Vect
 
     _sprite = g_theRenderer->CreateAnimatedSprite(desc);
 
+    m_OnCreateSubscription = m_OnCreateEvent.subscribe(this, &Asteroid::OnCreate);
+    m_OnDestroySubscription = m_OnDestroyEvent.subscribe(this, &Asteroid::OnDestroy);
+    m_OnFireSubscription = m_OnFireEvent.subscribe(this, &Asteroid::OnFire);
+    m_OnCollisionSubscription = m_OnCollisionEvent.subscribe(this, &Asteroid::OnCollision);
+    m_OnHealthChangedSubscription = m_OnHealthChangedEvent.subscribe(this, &Asteroid::AdjustHealth);
 }
 
 void Asteroid::Update(TimeUtils::FPSeconds deltaSeconds) noexcept {
@@ -206,12 +211,10 @@ void Asteroid::OnCollision(GameEntity* a, GameEntity* b) noexcept {
     {
         if(auto* asBullet = dynamic_cast<Bullet*>(b); asBullet != nullptr) {
             a->DecrementHealth();
-            asBullet->DecrementHealth();
             OnHit();
         }
         if(auto* asMine = dynamic_cast<Mine*>(b); asMine != nullptr) {
             a->Kill();
-            b->Kill();
             OnHit();
         }
     }
