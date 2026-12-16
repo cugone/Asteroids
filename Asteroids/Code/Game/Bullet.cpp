@@ -91,7 +91,11 @@ void Bullet::OnDestroy() noexcept {
 }
 
 void Bullet::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
-    /* DO NOTHING */
+    if(const auto delta = newHealth - oldHealth; delta <= 0) {
+        if(newHealth <= 0) {
+            Kill();
+        }
+    }
 }
 
 Material* Bullet::GetMaterial() const noexcept {

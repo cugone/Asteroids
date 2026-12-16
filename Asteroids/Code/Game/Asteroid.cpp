@@ -151,7 +151,12 @@ void Asteroid::OnDestroy() noexcept {
 }
 
 void Asteroid::AdjustHealth([[maybe_unused]] int oldHealth, [[maybe_unused]] int newHealth) noexcept {
-    /* DO NOTHING */
+    SetHealth(newHealth);
+    if(const auto delta = newHealth - oldHealth; delta <= 0) {
+        if(newHealth <= 0) {
+            Kill();
+        }
+    }
 }
 
 Material* Asteroid::GetMaterial() const noexcept {
