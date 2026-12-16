@@ -25,6 +25,7 @@ desktop.ini
 Temporary/
 Run_*/*.exe
 Run_*/*.dll
+Run_*/steam_appid.txt
 x64/
 x86/
 bld/
