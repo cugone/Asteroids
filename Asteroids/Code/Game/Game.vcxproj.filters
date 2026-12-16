@@ -103,6 +103,9 @@
     <ClCompile Include="LaserBulletWeapon.cpp">
       <Filter>Game</Filter>
     </ClCompile>
+    <ClCompile Include="AchievementSystem.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameCommon.hpp">
@@ -160,6 +163,9 @@
       <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="LaserBulletWeapon.hpp">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="AchievementSystem.hpp">
       <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>
